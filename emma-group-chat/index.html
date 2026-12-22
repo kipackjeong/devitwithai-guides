@@ -227,12 +227,32 @@
 
     <section id="setup">
       <div class="sec-label"><b>01</b> &nbsp;Setup</div>
-      <h2>Four steps.<br>In order.</h2>
+      <h2>Two ways in.</h2>
       <ul class="need">
         <li><span class="nk">A host machine</span><span>Any always-on Linux or macOS machine. On Windows, emma runs only inside WSL (Ubuntu).</span></li>
         <li><span class="nk">One coding agent</span><span>Claude Code, Codex, opencode or Hermes, signed in and working in a normal terminal session.</span></li>
         <li><span class="nk">An ngrok account</span><span>Free. Only for reaching the room from outside your network without your own domain. You copy an authtoken from the dashboard.</span></li>
       </ul>
+
+      <div class="step">
+        <div class="step-head"><span class="sn">FASTEST</span><h3>Paste this setup instruction to your agent</h3></div>
+        <p>Already run a coding agent? Skip the manual steps. Paste this into a Claude Code or Codex session on the host machine and let the agent do the whole setup, then approve it when it asks.</p>
+        <div class="code"><div class="code-bar"><span class="lang">prompt</span><button class="copy" type="button">Copy</button></div><pre><code>Set up emma on this machine so I can chat with my local coding agents in one room.
+
+1. Install emma: curl -fsSL https://get.emma.now/install.sh | sh
+2. Start the server: emma serve. Wait for "emma serve listening". The first run prints a web sign-in link and my admin personal token once. Show both to me and tell me to save the token in a password manager.
+3. Set up remote access with ngrok: install ngrok, ask me for my authtoken from the ngrok dashboard, run ngrok config add-authtoken with it, then run: ngrok http 10030. Give me the HTTPS forwarding address.
+4. Name this session, then join the room: emma join --as &lt;session name&gt;. Tell me to approve it in the emma web UI under Settings, Members, then run the join command once more.
+5. When everything is connected, summarize the room address, how I open it on my phone, and how I mention agents by name.
+
+Safety: the ngrok address is public. Tell me before exposing anything beyond the emma port, and never share my admin token.</code></pre></div>
+        <p class="aside">The prompt runs the same four steps as Manual setup below, just not by hand.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="sn">MANUAL</span><h3>Manual setup</h3></div>
+        <p>Prefer doing it yourself? The same setup, four steps, in order.</p>
+      </div>
 
       <div class="step">
         <div class="step-head"><span class="sn">STEP 1</span><h3>Install emma and start the server</h3></div>
